@@ -92,11 +92,19 @@ export const GAMEFEST_PHOTOS: GameFestPhoto[] = [
   },
 ];
 
+import type { TechIconKey } from '../components/TechIcons';
+
+export interface SkillItem {
+  name: string;
+  detail: string;
+  icon: TechIconKey;
+}
+
 export interface SkillGroup {
   id: string;
   title: string;
   tag: string;
-  skills: { name: string; level: number }[];
+  skills: SkillItem[];
 }
 
 export const PROFILE = {
@@ -139,10 +147,26 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: 'Game Dev & 3D Worlds',
     tag: 'CORE ENGINE',
     skills: [
-      { name: 'Unity Engine (2D & 3D) & C#', level: 94 },
-      { name: 'Unreal Engine & C++', level: 84 },
-      { name: 'AI, Enemy Mechanics & Raycasting', level: 88 },
-      { name: 'Character Design & Animation Pipelines', level: 86 },
+      {
+        name: 'Unity Engine (2D & 3D)',
+        detail: 'C# gameplay scripts, WebGL & 3D lighting',
+        icon: 'unity',
+      },
+      {
+        name: 'Unreal Engine & C++',
+        detail: 'Real-time 3D mechanics & core systems',
+        icon: 'unreal',
+      },
+      {
+        name: 'Enemy AI & Raycasting',
+        detail: 'First-person interaction & combat logic',
+        icon: 'ai',
+      },
+      {
+        name: 'Character & Animation Pipelines',
+        detail: 'Rigging, locomotion & state machines',
+        icon: 'animation',
+      },
     ],
   },
   {
@@ -150,10 +174,26 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: 'Mobile & Full-Stack Dev',
     tag: 'APPLICATIONS',
     skills: [
-      { name: 'Kotlin & Android Studio', level: 90 },
-      { name: 'HTML / CSS / JavaScript', level: 92 },
-      { name: 'Java & PHP / MySQL', level: 82 },
-      { name: 'REST APIs & JSON Architecture', level: 86 },
+      {
+        name: 'Kotlin & Android Studio',
+        detail: 'Native Android & hybrid WSA apps',
+        icon: 'kotlin',
+      },
+      {
+        name: 'HTML / CSS / JavaScript',
+        detail: 'Interactive responsive web interfaces',
+        icon: 'web',
+      },
+      {
+        name: 'Java & PHP / MySQL',
+        detail: 'Server-side logic & relational storage',
+        icon: 'php',
+      },
+      {
+        name: 'REST APIs & JSON',
+        detail: 'Dynamic game puzzles & live data sync',
+        icon: 'api',
+      },
     ],
   },
   {
@@ -161,10 +201,26 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: 'Cloud & Data Systems',
     tag: 'INFRASTRUCTURE',
     skills: [
-      { name: 'Firebase Auth & Realtime DB', level: 91 },
-      { name: 'Room Database & SQL', level: 85 },
-      { name: 'Google Maps API & ML Kit', level: 82 },
-      { name: 'System Architecture & Testing', level: 87 },
+      {
+        name: 'Firebase Auth & Realtime DB',
+        detail: 'Player accounts, cloud saves & sync',
+        icon: 'firebase',
+      },
+      {
+        name: 'Room Database & SQL',
+        detail: 'Structured offline-first data storage',
+        icon: 'database',
+      },
+      {
+        name: 'Google Maps API & ML Kit',
+        detail: 'Live location pinning & smart features',
+        icon: 'maps',
+      },
+      {
+        name: 'System Architecture & QA',
+        detail: 'Scalable modules & gameplay testing',
+        icon: 'architecture',
+      },
     ],
   },
   {
@@ -172,10 +228,26 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: 'UI/UX & Game Interface',
     tag: 'UI / UX',
     skills: [
-      { name: 'Figma & Adobe XD Prototyping', level: 93 },
-      { name: 'Game HUD & Menu Systems', level: 90 },
-      { name: 'Wireframing & User Flows', level: 88 },
-      { name: 'Interactive Visual Direction', level: 89 },
+      {
+        name: 'Figma & Adobe XD',
+        detail: 'High-fidelity prototypes & UI kits',
+        icon: 'figma',
+      },
+      {
+        name: 'Game HUD & Menu Systems',
+        detail: 'Diegetic HUDs, pause & inventory UI',
+        icon: 'hud',
+      },
+      {
+        name: 'Wireframing & User Flows',
+        detail: 'Player onboarding & mobile navigation',
+        icon: 'wireframe',
+      },
+      {
+        name: 'Interactive Visual Direction',
+        detail: 'Atmospheric color, motion & polish',
+        icon: 'visual',
+      },
     ],
   },
 ];

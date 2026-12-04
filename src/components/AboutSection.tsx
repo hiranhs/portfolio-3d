@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Award, Code2, Compass, Download, GraduationCap, MapPin, ShieldCheck } from 'lucide-react';
 import { PROFILE, SKILL_GROUPS } from '../data/portfolioData';
+import { TECH_STACK_CHIPS, TechIcon } from './TechIcons';
 import { TiltCard3D } from './TiltCard3D';
 
 export const AboutSection: React.FC = () => {
@@ -189,55 +190,44 @@ export const AboutSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mb-4 flex items-center justify-between">
+              <div className="mb-5 flex items-center justify-between">
                 <span className="text-sm font-semibold text-[#8AB8FF]">{activeGroup.title}</span>
                 <span className="font-mono text-[11px] text-[#6F82A8]">
-                  {activeGroup.skills.length} EQUIPPED MODULES
+                  {activeGroup.skills.length} CORE TECHNOLOGIES
                 </span>
               </div>
 
-              <div className="space-y-4">
+              {/* Technology Icon Cards Grid (Zero Arbitrary Percentages) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {activeGroup.skills.map((skill) => (
-                  <div key={skill.name} className="space-y-1.5">
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-white/95 font-medium">{skill.name}</span>
-                      <span className="font-mono text-xs text-[#D4FF24]">{skill.level}%</span>
+                  <div
+                    key={skill.name}
+                    className="group flex items-start gap-3.5 p-4 rounded-2xl bg-[#070E1F]/90 border border-[#1558C9]/35 hover:border-[#D4FF24]/60 hover:bg-[#0A152E] transition-all duration-300"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-[#0C1732] border border-[#1558C9]/50 flex items-center justify-center shrink-0 group-hover:border-[#D4FF24]/70 group-hover:shadow-[0_0_18px_rgba(212,255,36,0.2)] transition-all">
+                      <TechIcon name={skill.icon} className="w-5 h-5" />
                     </div>
-                    <div className="h-2 rounded-full bg-[#091226] overflow-hidden border border-[#1558C9]/30">
-                      <div
-                        className="h-full rounded-full transition-all duration-700"
-                        style={{
-                          width: `${skill.level}%`,
-                          background: 'linear-gradient(90deg, #1558C9 0%, #3E8BFF 65%, #D4FF24 100%)',
-                        }}
-                      />
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-white group-hover:text-[#D4FF24] transition-colors leading-snug">
+                        {skill.name}
+                      </div>
+                      <p className="text-xs text-[#8CA3CC] mt-1 leading-relaxed">
+                        {skill.detail}
+                      </p>
                     </div>
                   </div>
                 ))}
               </div>
 
-              {/* Quick All-Tech Chips */}
+              {/* Quick All-Tech Chips with Icons */}
               <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-2">
-                {[
-                  'Unity 3D/2D',
-                  'Unreal Engine',
-                  'C#',
-                  'C++',
-                  'Enemy AI',
-                  'Raycasting',
-                  'Kotlin',
-                  'Android Studio',
-                  'Firebase',
-                  'REST API',
-                  'Figma',
-                  'HTML/CSS/JS',
-                  'PHP & MySQL',
-                ].map((chip) => (
+                {TECH_STACK_CHIPS.map((chip) => (
                   <span
-                    key={chip}
-                    className="px-3 py-1 rounded-full text-xs font-mono bg-[#081022] border border-[#1558C9]/35 text-[#B9CBE8] hover:border-[#D4FF24] hover:text-[#D4FF24] transition-colors"
+                    key={chip.label}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono bg-[#081022] border border-[#1558C9]/35 text-[#B9CBE8] hover:border-[#D4FF24] hover:text-[#D4FF24] transition-colors"
                   >
-                    {chip}
+                    <TechIcon name={chip.icon} className="w-3.5 h-3.5 shrink-0" />
+                    <span>{chip.label}</span>
                   </span>
                 ))}
               </div>
