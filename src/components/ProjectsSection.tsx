@@ -38,9 +38,17 @@ export const ProjectsSection: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-full bg-[#080D1B]/90 border border-[#1558C9]/35 w-fit">
             {[
-              { id: 'all' as const, label: 'All Missions (6)', icon: Layers },
-              { id: 'game' as const, label: 'Unity Games (3)', icon: Gamepad2 },
-              { id: 'app' as const, label: 'Mobile & Web (3)', icon: Smartphone },
+              { id: 'all' as const, label: `All Missions (${PROJECTS.length})`, icon: Layers },
+              {
+                id: 'game' as const,
+                label: `Unity Games (${PROJECTS.filter((p) => p.category === 'game').length})`,
+                icon: Gamepad2,
+              },
+              {
+                id: 'app' as const,
+                label: `Mobile & Web (${PROJECTS.filter((p) => p.category === 'app').length})`,
+                icon: Smartphone,
+              },
             ].map((tab) => {
               const Icon = tab.icon;
               const active = filter === tab.id;
@@ -196,7 +204,7 @@ export const ProjectsSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {GAMEPLAY_VIDEOS.map((vid) => {
               const isPlaying = Boolean(activeVideoIds[vid.id]);
               return (
@@ -327,6 +335,33 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 ))}
               </div>
+
+              {selectedProject.screenshots && selectedProject.screenshots.length > 0 && (
+                <div className="space-y-2.5">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8FA5CC]">
+                    In-Game Screenshots
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {selectedProject.screenshots.map((shot, i) => (
+                      <a
+                        key={shot}
+                        href={selectedProject.liveUrl || shot}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative aspect-video rounded-xl overflow-hidden border border-[#1558C9]/45 hover:border-[#D4FF24] transition-colors bg-[#050812]"
+                      >
+                        <img
+                          src={shot}
+                          alt={`${selectedProject.title} screenshot ${i + 1}`}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="flex flex-wrap gap-3 pt-2">
                 {selectedProject.liveUrl && (

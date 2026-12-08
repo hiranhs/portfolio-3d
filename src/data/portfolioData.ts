@@ -8,6 +8,7 @@ export interface ProjectItem {
   description: string;
   highlights: string[];
   image: string;
+  screenshots?: string[];
   tech: string[];
   githubUrl?: string;
   liveUrl?: string;
@@ -132,7 +133,7 @@ export const PROFILE = {
   heroStats: [
     { value: '2ND UPPER', label: 'BSc (Hons) Computer Science' },
     { value: 'UNITY', label: '2D / 3D & C# Systems' },
-    { value: '06+ BUILDS', label: 'Shipped Games & Apps' },
+    { value: '07+ BUILDS', label: 'Shipped Games & Apps' },
   ],
   bioParagraphs: [
     "I'm a Computer Science graduate from SLIIT City UNI with Second Class Upper honours (2024–2026), passionate about game development and interactive design. I craft engaging gameplay mechanics using Unity and Unreal Engine with C# and C++.",
@@ -254,6 +255,34 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'kaluwaragama',
+    title: 'Kaluwaragama (කළුවරගම)',
+    subtitle: 'Unity 6 (URP) 3D Survival Horror • Solo 48h Game Jam',
+    category: 'game',
+    badge: '48H GAME JAM • PLAYABLE',
+    year: '2026',
+    featured: true,
+    description:
+      'Built solo in 48 hours for the Play Expo Game Jam ("Time is Running Out"). Explore a haunted, moonlit Sri Lankan village to uncover 5 cursed relics before 00:00 as progressive darkness and thick fog swallow the night while NavMesh Demons hunt you.',
+    highlights: [
+      'Unity 6 (URP) & C# custom First-Person Controller (New Input System) with 3D underwater pond swimming & auto-detecting mobile touch controls',
+      'NavMesh-driven patrolling & chasing Demons with 3D spatial footsteps and audio cues',
+      'Progressive darkness & fog tied directly to the countdown timer, real-time 3D cutscenes, interactive clues & 3 difficulty modes',
+      'Deployed for both instant WebGL browser play and full-resolution Windows PC download on itch.io',
+    ],
+    image: './assets/projects/kaluwaragama-cover.jpg',
+    screenshots: [
+      './assets/projects/kaluwaragama-village.jpg',
+      './assets/projects/kaluwaragama-underwater.jpg',
+      './assets/projects/kaluwaragama-mask.jpg',
+      './assets/projects/kaluwaragama-shrine.jpg',
+    ],
+    tech: ['Unity 6 (URP)', 'C#', 'NavMesh AI', 'WebGL', '3D Horror'],
+    liveUrl: 'https://tharindu-hiran.itch.io/kaluwaragama',
+    liveLabel: 'Play on itch.io',
+    youtubeId: 'sieErdQTjO0',
+  },
+  {
     id: 'escape-room',
     title: 'Escape Room: The Code Murders',
     subtitle: 'Unity 3D Atmospheric Horror Mystery',
@@ -373,6 +402,15 @@ export const PROJECTS: ProjectItem[] = [
 ];
 
 export const GAMEPLAY_VIDEOS: GameplayVideo[] = [
+  {
+    id: 'kaluwaragama-trailer',
+    title: 'Kaluwaragama (කළුවරගම) — Official Trailer',
+    status: 'PLAYABLE • 48H JAM',
+    description:
+      'Solo 48-hour Play Expo Game Jam 3D survival horror built in Unity 6 (URP). Uncover 5 cursed relics across a haunted Sri Lankan village before time runs out.',
+    youtubeId: 'sieErdQTjO0',
+    tags: ['Unity 6 URP', 'Survival Horror', 'WebGL & PC'],
+  },
   {
     id: 'escape-room-walkthrough',
     title: 'Escape Room — Full Walkthrough',
@@ -500,6 +538,46 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Solo event highlight from the Inter-University Game Development Competition at SLIIT Kandy UNI.',
     image: './assets/gamefest/gamefest-solo.jpg',
+  },
+  {
+    id: 'g-kalu-village',
+    title: 'Kaluwaragama — Patrolling Village Demon',
+    category: 'game-art',
+    categoryLabel: 'Game Key Art',
+    caption:
+      'Solo 48-hour Unity 6 (URP) survival horror — NavMesh-driven Demon patrolling a haunted moonlit Sri Lankan village.',
+    image: './assets/projects/kaluwaragama-village.jpg',
+    externalUrl: 'https://tharindu-hiran.itch.io/kaluwaragama',
+  },
+  {
+    id: 'g-kalu-underwater',
+    title: 'Kaluwaragama — 3D Underwater Pond Swimming',
+    category: 'game-art',
+    categoryLabel: 'Game Key Art',
+    caption:
+      'Full 3D underwater swimming controller diving to recover the cursed Ancient Scepter before time runs out.',
+    image: './assets/projects/kaluwaragama-underwater.jpg',
+    externalUrl: 'https://tharindu-hiran.itch.io/kaluwaragama',
+  },
+  {
+    id: 'g-kalu-mask',
+    title: 'Kaluwaragama — Cursed Demon Mask Relic',
+    category: 'game-art',
+    categoryLabel: 'Game Key Art',
+    caption:
+      'High-tension countdown gameplay searching for the 5 cursed relics with progressive darkness and fog.',
+    image: './assets/projects/kaluwaragama-mask.jpg',
+    externalUrl: 'https://tharindu-hiran.itch.io/kaluwaragama',
+  },
+  {
+    id: 'g-kalu-shrine',
+    title: 'Kaluwaragama — 4 Faces Stone Shrine',
+    category: 'game-art',
+    categoryLabel: 'Game Key Art',
+    caption:
+      'Atmospheric moonlit shrine housing one of Kaluwaragama’s five cursed relics in Unity 6 URP.',
+    image: './assets/projects/kaluwaragama-shrine.jpg',
+    externalUrl: 'https://tharindu-hiran.itch.io/kaluwaragama',
   },
   {
     id: 'g-escape',

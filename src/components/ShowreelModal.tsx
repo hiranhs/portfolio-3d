@@ -67,7 +67,11 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({ open, onClose }) =
                     : 'bg-[#091329] border border-[#1558C9]/45 text-[#B4C6E6] hover:text-white'
                 }`}
               >
-                {vid.id.includes('escape') ? 'Escape Room' : 'Drakoz'}
+                {vid.id.includes('kaluwaragama')
+                  ? 'Kaluwaragama'
+                  : vid.id.includes('escape')
+                    ? 'Escape Room'
+                    : 'Drakoz'}
               </button>
             ))}
           </div>

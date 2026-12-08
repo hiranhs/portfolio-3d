@@ -8,7 +8,7 @@ interface GallerySectionProps {
 }
 
 const CATEGORIES = [
-  { id: 'all', label: 'All Visuals (13)' },
+  { id: 'all', label: `All Visuals (${GALLERY_ITEMS.length})` },
   { id: 'gamefest', label: 'Game Fest 2026' },
   { id: 'game-art', label: 'Game Key Art' },
   { id: 'press', label: 'Press & Awards' },
