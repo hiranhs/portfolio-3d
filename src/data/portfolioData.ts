@@ -31,7 +31,7 @@ export interface AchievementItem {
   title: string;
   issuer: string;
   date: string;
-  rarity: 'LEGENDARY' | 'NATIONAL PRESS' | 'HONOURS' | 'FILM AWARD' | 'SHIPPED' | 'IMPACT';
+  rarity: 'LEGENDARY' | 'FINALIST' | 'NATIONAL PRESS' | 'HONOURS' | 'FILM AWARD' | 'SHIPPED' | 'IMPACT';
   xp: string;
   description: string;
   image?: string;
@@ -89,6 +89,41 @@ export const GAMEFEST_PHOTOS: GameFestPhoto[] = [
     caption:
       'Captured at SLIIT Kandy UNI during GAME FEST 2026 — Inter-University Game Development Competition.',
     tag: 'EVENT MOMENT',
+    objectPosition: 'object-top',
+  },
+];
+
+export const GAMORA_PHOTOS: GameFestPhoto[] = [
+  {
+    src: './assets/gamora/gamora-certificate.jpg',
+    title: 'GAMORA 2026 — Top 6 Finalist Certificate of Achievement',
+    caption:
+      'Certificate of Achievement awarded to Tharindu Samaranayake of Team Orzio as a Top 6 Finalist out of 50+ teams at GAMORA 2026 — Game Buildathon (SESA & IEEE Student Branch, University of Kelaniya).',
+    tag: 'TOP 6 CERTIFICATE',
+    objectPosition: 'object-center',
+  },
+  {
+    src: './assets/gamora/gamora-stage.jpg',
+    title: 'GAMORA 2026 — Imagine • Build • Unleash',
+    caption:
+      'Main auditorium welcome stage at GAMORA 2026 Game Buildathon, organized by SESA and the IEEE Student Branch of the University of Kelaniya.',
+    tag: 'GAMORA STAGE',
+    objectPosition: 'object-center',
+  },
+  {
+    src: './assets/gamora/gamora-table.jpg',
+    title: 'Team Orzio — Finalist Buildathon Station',
+    caption:
+      'Team Orzio (SLIIT City University) locked in at the finalist table building and demoing during GAMORA 2026.',
+    tag: 'BUILDATHON TABLE',
+    objectPosition: 'object-top',
+  },
+  {
+    src: './assets/gamora/gamora-team.jpg',
+    title: 'Team Orzio — Top 6 Finalists at University of Kelaniya',
+    caption:
+      'Team Orzio squad representing SLIIT City University after placing in the Top 6 Finalists from 50+ competing teams at GAMORA 2026.',
+    tag: 'TEAM ORZIO',
     objectPosition: 'object-top',
   },
 ];
@@ -469,6 +504,16 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       'Achieved Second Class Upper Division Honours in Computer Science, demonstrating strong academic excellence across software engineering, game development, algorithms, databases, and human-computer interaction.',
   },
   {
+    id: 'gamora-2026',
+    title: 'GAMORA 2026 — Top 6 Finalist (50+ Teams)',
+    issuer: 'SESA & IEEE Student Branch, University of Kelaniya // Team Orzio',
+    date: '2026',
+    rarity: 'FINALIST',
+    xp: '+3000 XP',
+    description:
+      'Ranked among the Top 6 Finalists out of 50+ competing university teams at the GAMORA 2026 Game Buildathon ("Imagine • Build • Unleash"), organized by the Software Engineering Students’ Association (SESA) and IEEE Student Branch of the University of Kelaniya — representing SLIIT City University with Team Orzio.',
+  },
+  {
     id: 'game-dev-comp',
     title: 'GAME FEST 2026 — 2nd Place (University Category)',
     issuer: 'Department of Computing, SLIIT Kandy UNI // Team Orzio',
@@ -503,6 +548,42 @@ export const ACHIEVEMENTS: AchievementItem[] = [
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: 'g-gamora-cert',
+    title: 'GAMORA 2026 — Top 6 Finalist Certificate',
+    category: 'gamefest',
+    categoryLabel: 'Gamora 2026',
+    caption:
+      'Top 6 Finalist out of 50+ teams — Certificate of Achievement awarded to Tharindu Samaranayake of Team Orzio at GAMORA 2026 Game Buildathon (University of Kelaniya).',
+    image: './assets/gamora/gamora-certificate.jpg',
+  },
+  {
+    id: 'g-gamora-stage',
+    title: 'GAMORA 2026 — Main Auditorium Stage',
+    category: 'gamefest',
+    categoryLabel: 'Gamora 2026',
+    caption:
+      'GAMORA 2026 "Imagine • Build • Unleash" Game Buildathon hosted by SESA & IEEE Student Branch, University of Kelaniya.',
+    image: './assets/gamora/gamora-stage.jpg',
+  },
+  {
+    id: 'g-gamora-table',
+    title: 'Team Orzio — GAMORA 2026 Buildathon Station',
+    category: 'gamefest',
+    categoryLabel: 'Gamora 2026',
+    caption:
+      'Team Orzio (SLIIT City University) in action at the GAMORA 2026 finalists table.',
+    image: './assets/gamora/gamora-table.jpg',
+  },
+  {
+    id: 'g-gamora-team',
+    title: 'Team Orzio — GAMORA 2026 Top 6 Finalists',
+    category: 'gamefest',
+    categoryLabel: 'Gamora 2026',
+    caption:
+      'Team Orzio squad after placing Top 6 out of 50+ teams at GAMORA 2026 Game Buildathon, University of Kelaniya.',
+    image: './assets/gamora/gamora-team.jpg',
+  },
   {
     id: 'g-gf-award',
     title: 'GAME FEST 2026 — 2nd Place Award Ceremony',

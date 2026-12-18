@@ -1,6 +1,6 @@
 import React from 'react';
 import { Award, Clapperboard, ExternalLink, Gamepad2, Newspaper, Play, Search, Sparkles, Trophy } from 'lucide-react';
-import { ACHIEVEMENTS, GAMEFEST_PHOTOS } from '../data/portfolioData';
+import { ACHIEVEMENTS, GAMEFEST_PHOTOS, GAMORA_PHOTOS } from '../data/portfolioData';
 import { LightboxSlide } from './LightboxModal';
 import { TiltCard3D } from './TiltCard3D';
 
@@ -11,6 +11,7 @@ interface AchievementsSectionProps {
 const RARITY_STYLES: Record<string, string> = {
   HONOURS: 'bg-[#D4FF24] text-[#030407]',
   LEGENDARY: 'bg-[#D4FF24] text-[#030407]',
+  FINALIST: 'bg-[#1558C9] text-white border border-[#5E9BFF]/60',
   'FILM AWARD': 'bg-[#FF2E4D] text-white',
   'NATIONAL PRESS': 'bg-[#1558C9] text-white border border-[#5E9BFF]/60',
   SHIPPED: 'bg-[#0C1D42] text-[#D4FF24] border border-[#D4FF24]/45',
@@ -20,9 +21,14 @@ const RARITY_STYLES: Record<string, string> = {
 export const AchievementsSection: React.FC<AchievementsSectionProps> = ({ onOpenSlides }) => {
   const pressAchievement = ACHIEVEMENTS.find((a) => a.id === 'national-press')!;
   const gameFestAchievement = ACHIEVEMENTS.find((a) => a.id === 'game-dev-comp')!;
+  const gamoraAchievement = ACHIEVEMENTS.find((a) => a.id === 'gamora-2026')!;
   const filmAchievement = ACHIEVEMENTS.find((a) => a.id === 'blessed-rat-film')!;
   const otherAchievements = ACHIEVEMENTS.filter(
-    (a) => a.id !== 'national-press' && a.id !== 'game-dev-comp' && a.id !== 'blessed-rat-film'
+    (a) =>
+      a.id !== 'national-press' &&
+      a.id !== 'game-dev-comp' &&
+      a.id !== 'gamora-2026' &&
+      a.id !== 'blessed-rat-film'
   );
 
   const filmSlides: LightboxSlide[] = [
@@ -67,6 +73,13 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({ onOpen
     categoryLabel: 'GAME FEST 2026 • 2ND PLACE',
   }));
 
+  const gamoraSlides: LightboxSlide[] = GAMORA_PHOTOS.map((p) => ({
+    src: p.src,
+    title: p.title,
+    caption: p.caption,
+    categoryLabel: 'GAMORA 2026 • TOP 6 FINALIST (50+ TEAMS)',
+  }));
+
   const pressSlides: LightboxSlide[] = [
     {
       src: './assets/press/sunday-times.jpg',
@@ -107,7 +120,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({ onOpen
                 <span className="text-white font-semibold">
                   {ACHIEVEMENTS.length} / {ACHIEVEMENTS.length} MILESTONES UNLOCKED
                 </span>
-                <span className="text-[#D4FF24]">15,900 XP</span>
+                <span className="text-[#D4FF24]">18,900 XP</span>
               </div>
               <div className="mt-1.5 h-1.5 w-52 rounded-full bg-[#091226] overflow-hidden">
                 <div
@@ -184,7 +197,74 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({ onOpen
           </div>
         </TiltCard3D>
 
-        {/* SPOTLIGHT 2: NATIONAL PRESS COVERAGE (Sunday Times & Sunday Observer) */}
+        {/* SPOTLIGHT 2: GAMORA 2026 — TOP 6 FINALIST FROM 50+ TEAMS (4 INTERACTIVE PHOTOS) */}
+        <TiltCard3D className="rounded-3xl mb-10" maxTilt={3.5} glowColor="cobalt">
+          <div className="glass-panel rounded-3xl p-6 sm:p-9 hud-bracket">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-5 space-y-4">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4FF24] text-[#030407] font-mono text-[10px] font-bold uppercase tracking-[0.18em]">
+                    <Trophy className="w-3.5 h-3.5" />
+                    TOP 6 FINALIST • 50+ TEAMS
+                  </span>
+                  <span className="font-mono text-xs text-[#7FAFFF]">
+                    {gamoraAchievement.date} • {gamoraAchievement.xp}
+                  </span>
+                </div>
+
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
+                  {gamoraAchievement.title}
+                </h3>
+                <p className="text-[#C1CFE9] leading-relaxed">{gamoraAchievement.description}</p>
+                <div className="p-4 rounded-2xl bg-[#070E1F] border border-[#1558C9]/40 space-y-1">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D4FF24]">
+                    BUILDATHON DETAILS
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#A9BCDE] leading-relaxed">
+                    Organised by <span className="text-white font-medium">SESA</span> &amp;{' '}
+                    <span className="text-white font-medium">
+                      IEEE Student Branch, University of Kelaniya
+                    </span>{' '}
+                    • Team Orzio (SLIIT City University). Click any photo to inspect in full screen.
+                  </p>
+                </div>
+              </div>
+
+              {/* 4-Photo Interactive Grid */}
+              <div className="lg:col-span-7 grid grid-cols-2 gap-3.5 sm:gap-4">
+                {GAMORA_PHOTOS.map((photo, idx) => (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    onClick={() => onOpenSlides(gamoraSlides, idx)}
+                    className="group relative rounded-2xl overflow-hidden border border-[#1558C9]/45 bg-[#060B17] text-left hover:border-[#D4FF24] transition-all"
+                  >
+                    <div className="aspect-[4/3] overflow-hidden">
+                      <img
+                        src={photo.src}
+                        alt={photo.title}
+                        loading="lazy"
+                        decoding="async"
+                        className={`w-full h-full object-cover ${photo.objectPosition || 'object-center'} transition-transform duration-500 group-hover:scale-105`}
+                      />
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#030407]/90 via-transparent to-transparent" />
+                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D4FF24] font-semibold">
+                        {photo.tag}
+                      </span>
+                      <span className="w-6 h-6 rounded-full bg-[#030407]/80 border border-[#1558C9]/60 flex items-center justify-center text-white group-hover:bg-[#D4FF24] group-hover:text-[#030407] group-hover:border-[#D4FF24] transition-colors shrink-0">
+                        <Search className="w-3 h-3" />
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </TiltCard3D>
+
+        {/* SPOTLIGHT 3: NATIONAL PRESS COVERAGE (Sunday Times & Sunday Observer) */}
         <TiltCard3D className="rounded-3xl mb-10" maxTilt={3.5} glowColor="cobalt">
           <div className="glass-panel rounded-3xl p-6 sm:p-9 hud-bracket">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

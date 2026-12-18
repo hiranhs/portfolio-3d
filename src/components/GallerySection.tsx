@@ -9,7 +9,7 @@ interface GallerySectionProps {
 
 const CATEGORIES = [
   { id: 'all', label: `All Visuals (${GALLERY_ITEMS.length})` },
-  { id: 'gamefest', label: 'Game Fest 2026' },
+  { id: 'gamefest', label: 'Competitions' },
   { id: 'game-art', label: 'Game Key Art' },
   { id: 'press', label: 'Press & Awards' },
 ] as const;
@@ -88,6 +88,8 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onOpenGalleryIte
                     className={`w-full h-full object-cover ${
                       item.id === 'g-gf-solo' ||
                       item.id === 'g-gf-team' ||
+                      item.id === 'g-gamora-team' ||
+                      item.id === 'g-gamora-table' ||
                       item.id === 'g-blessed-rat-stage' ||
                       item.id === 'g-blessed-rat' ||
                       item.id === 'g-blessed-rat-ruhuna-poster'
