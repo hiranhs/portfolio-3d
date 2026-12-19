@@ -172,7 +172,7 @@ export const PROFILE = {
   heroStats: [
     { value: '2ND UPPER', label: 'BSc (Hons) Computer Science' },
     { value: 'UNITY', label: '2D / 3D & C# Systems' },
-    { value: '08+ BUILDS', label: 'Shipped Games & Apps' },
+    { value: '09+ BUILDS', label: 'Shipped Games & Apps' },
   ],
   bioParagraphs: [
     "I'm a Computer Science graduate from SLIIT City UNI with Second Class Upper honours (2024–2026), passionate about game development and interactive design. I craft engaging gameplay mechanics using Unity and Unreal Engine with C# and C++.",
@@ -293,6 +293,33 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'hide-in-the-treehouse',
+    title: 'Hide In The Treehouse',
+    subtitle: 'Unity 3D Stylized Story Horror • Voiced Cutscenes',
+    category: 'game',
+    badge: '3D STORY HORROR • PLAYABLE',
+    year: '2026',
+    featured: true,
+    description:
+      'A full first-person stylized 3D horror story with voiced cutscenes (30–40 min playthrough). Play as Noah gathering supplies from your woodland treehouse before sneaking into a 3-story haunted mansion and underground dungeon at 10:00 PM to rescue your five friends.',
+    highlights: [
+      'Complete 30–40 min voiced horror narrative with skippable cutscenes, stealth, puzzles, cage escapes & intense chases',
+      'Explorable woodland village featuring a backyard treehouse, jungle witch hut, 3-story haunted mansion & underground dungeon',
+      'Built-in live minimap, full map overlay, flashlight, toy-throw distraction & wall-smash interactions, plus graphics/audio settings',
+      'Available to play now on itch.io',
+    ],
+    image: './assets/projects/treehouse-cover.jpg',
+    screenshots: [
+      './assets/projects/treehouse-village.jpg',
+      './assets/projects/treehouse-mansion.jpg',
+      './assets/projects/treehouse-clues.jpg',
+      './assets/projects/treehouse-escape.jpg',
+    ],
+    tech: ['Unity 3D', 'C#', 'Voiced Cutscenes', 'Stealth AI', 'Minimap UI'],
+    liveUrl: 'https://tharindu-hiran.itch.io/hide-in-the-treehouse',
+    liveLabel: 'Play on itch.io',
+  },
   {
     id: 'kaluwaragama',
     title: 'Kaluwaragama (කළුවරගම)',
@@ -659,6 +686,46 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Solo event highlight from the Inter-University Game Development Competition at SLIIT Kandy UNI.',
     image: './assets/gamefest/gamefest-solo.jpg',
+  },
+  {
+    id: 'g-treehouse-village',
+    title: 'Hide In The Treehouse — Woodland Village',
+    category: 'game-art',
+    categoryLabel: 'Game Key Art',
+    caption:
+      'Noah’s backyard treehouse and stylized low-poly woodland village built in Unity 3D.',
+    image: './assets/projects/treehouse-village.jpg',
+    externalUrl: 'https://tharindu-hiran.itch.io/hide-in-the-treehouse',
+  },
+  {
+    id: 'g-treehouse-mansion',
+    title: 'Hide In The Treehouse — 3-Story Haunted Mansion',
+    category: 'game-art',
+    categoryLabel: 'Game Key Art',
+    caption:
+      '10:00 PM arrival at the abandoned 3-story haunted mansion at the edge of the woods.',
+    image: './assets/projects/treehouse-mansion.jpg',
+    externalUrl: 'https://tharindu-hiran.itch.io/hide-in-the-treehouse',
+  },
+  {
+    id: 'g-treehouse-clues',
+    title: 'Hide In The Treehouse — Clue Board',
+    category: 'game-art',
+    categoryLabel: 'Game Key Art',
+    caption:
+      'Eerie "Watching Them" investigation board tracking Noah and his five friends.',
+    image: './assets/projects/treehouse-clues.jpg',
+    externalUrl: 'https://tharindu-hiran.itch.io/hide-in-the-treehouse',
+  },
+  {
+    id: 'g-treehouse-escape',
+    title: 'Hide In The Treehouse — Midnight Escape',
+    category: 'game-art',
+    categoryLabel: 'Game Key Art',
+    caption:
+      'Story cutscene rescuing friends from the haunted mansion and underground dungeon.',
+    image: './assets/projects/treehouse-escape.jpg',
+    externalUrl: 'https://tharindu-hiran.itch.io/hide-in-the-treehouse',
   },
   {
     id: 'g-cursed-island',
