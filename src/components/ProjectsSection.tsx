@@ -113,8 +113,12 @@ export const ProjectsSection: React.FC = () => {
                     onClick={() => setSelectedProject(project)}
                     className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#030407]/85 border border-[#D4FF24]/60 text-[#D4FF24] font-mono text-[10px] uppercase tracking-widest opacity-90 hover:bg-[#D4FF24] hover:text-[#030407] transition-all"
                   >
-                    {project.youtubeId ? <Play className="w-3 h-3 fill-current" /> : <ArrowUpRight className="w-3 h-3" />}
-                    {project.youtubeId ? 'Watch / Details' : 'Inspect'}
+                    {project.youtubeId || project.embedUrl ? (
+                      <Play className="w-3 h-3 fill-current" />
+                    ) : (
+                      <ArrowUpRight className="w-3 h-3" />
+                    )}
+                    {project.youtubeId || project.embedUrl ? 'Watch / Details' : 'Inspect'}
                   </button>
                 </div>
 
@@ -204,15 +208,21 @@ export const ProjectsSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {GAMEPLAY_VIDEOS.map((vid) => {
               const isPlaying = Boolean(activeVideoIds[vid.id]);
+              const iframeSrc = vid.youtubeId
+                ? `https://www.youtube-nocookie.com/embed/${vid.youtubeId}?autoplay=1`
+                : vid.embedUrl || '';
+              const thumbSrc =
+                vid.thumbnail ||
+                (vid.youtubeId ? `https://i.ytimg.com/vi/${vid.youtubeId}/hqdefault.jpg` : '');
               return (
-                <div key={vid.id} className="glass-panel rounded-3xl overflow-hidden hud-bracket">
+                <div key={vid.id} className="glass-panel rounded-3xl overflow-hidden hud-bracket flex flex-col">
                   <div className="relative aspect-video bg-[#020306] overflow-hidden">
-                    {isPlaying ? (
+                    {isPlaying && iframeSrc ? (
                       <iframe
-                        src={`https://www.youtube-nocookie.com/embed/${vid.youtubeId}?autoplay=1`}
+                        src={iframeSrc}
                         title={vid.title}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
@@ -228,7 +238,7 @@ export const ProjectsSection: React.FC = () => {
                         className="group relative w-full h-full block text-left"
                       >
                         <img
-                          src={`https://i.ytimg.com/vi/${vid.youtubeId}/hqdefault.jpg`}
+                          src={thumbSrc}
                           alt={vid.title}
                           loading="lazy"
                           decoding="async"
@@ -240,29 +250,44 @@ export const ProjectsSection: React.FC = () => {
                             <Play className="w-7 h-7 fill-current ml-1" />
                           </span>
                           <span className="px-3.5 py-1 rounded-full bg-[#030407]/80 border border-[#1558C9]/60 font-mono text-[10px] uppercase tracking-[0.2em] text-white backdrop-blur-md">
-                            Click to Play HD Footage
+                            {vid.embedUrl ? 'Click to Play Gameplay' : 'Click to Play HD Footage'}
                           </span>
                         </div>
                       </button>
                     )}
                   </div>
-                  <div className="p-6">
-                    <div className="flex items-center justify-between gap-3 mb-2">
-                      <h4 className="font-display text-xl font-bold text-white">{vid.title}</h4>
-                      <span className="px-2.5 py-1 rounded-full bg-[#D4FF24]/15 border border-[#D4FF24]/40 font-mono text-[10px] uppercase tracking-widest text-[#D4FF24] whitespace-nowrap">
-                        {vid.status}
-                      </span>
-                    </div>
-                    <p className="text-sm text-[#A5B6D6] leading-relaxed mb-4">{vid.description}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {vid.tags.map((t) => (
-                        <span
-                          key={t}
-                          className="px-2.5 py-1 rounded-full bg-[#091227] border border-[#1558C9]/40 font-mono text-[10px] text-[#8AB8FF]"
-                        >
-                          {t}
+                  <div className="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-2">
+                        <h4 className="font-display text-xl font-bold text-white">{vid.title}</h4>
+                        <span className="px-2.5 py-1 rounded-full bg-[#D4FF24]/15 border border-[#D4FF24]/40 font-mono text-[10px] uppercase tracking-widest text-[#D4FF24] whitespace-nowrap">
+                          {vid.status}
                         </span>
-                      ))}
+                      </div>
+                      <p className="text-sm text-[#A5B6D6] leading-relaxed mb-4">{vid.description}</p>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap gap-2">
+                        {vid.tags.map((t) => (
+                          <span
+                            key={t}
+                            className="px-2.5 py-1 rounded-full bg-[#091227] border border-[#1558C9]/40 font-mono text-[10px] text-[#8AB8FF]"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                      {vid.externalUrl && (
+                        <a
+                          href={vid.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#D4FF24] hover:text-[#E8FF8C]"
+                        >
+                          Open on LinkedIn
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -291,10 +316,14 @@ export const ProjectsSection: React.FC = () => {
               <X className="w-5 h-5" />
             </button>
 
-            {selectedProject.youtubeId ? (
+            {selectedProject.youtubeId || selectedProject.embedUrl ? (
               <div className="aspect-video w-full bg-black">
                 <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${selectedProject.youtubeId}`}
+                  src={
+                    selectedProject.youtubeId
+                      ? `https://www.youtube-nocookie.com/embed/${selectedProject.youtubeId}`
+                      : selectedProject.embedUrl
+                  }
                   title={selectedProject.title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen

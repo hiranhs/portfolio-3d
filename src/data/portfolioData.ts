@@ -14,6 +14,7 @@ export interface ProjectItem {
   liveUrl?: string;
   liveLabel?: string;
   youtubeId?: string;
+  embedUrl?: string;
   featured?: boolean;
 }
 
@@ -22,7 +23,10 @@ export interface GameplayVideo {
   title: string;
   status: string;
   description: string;
-  youtubeId: string;
+  youtubeId?: string;
+  embedUrl?: string;
+  thumbnail?: string;
+  externalUrl?: string;
   tags: string[];
 }
 
@@ -168,7 +172,7 @@ export const PROFILE = {
   heroStats: [
     { value: '2ND UPPER', label: 'BSc (Hons) Computer Science' },
     { value: 'UNITY', label: '2D / 3D & C# Systems' },
-    { value: '07+ BUILDS', label: 'Shipped Games & Apps' },
+    { value: '08+ BUILDS', label: 'Shipped Games & Apps' },
   ],
   bioParagraphs: [
     "I'm a Computer Science graduate from SLIIT City UNI with Second Class Upper honours (2024–2026), passionate about game development and interactive design. I craft engaging gameplay mechanics using Unity and Unreal Engine with C# and C++.",
@@ -318,6 +322,28 @@ export const PROJECTS: ProjectItem[] = [
     youtubeId: 'sieErdQTjO0',
   },
   {
+    id: 'cursed-island',
+    title: 'Cursed Island',
+    subtitle: 'Unity 3D Horror • GAMORA 2026 Top 6 Finalist',
+    category: 'game',
+    badge: 'GAMORA 2026 • TOP 6',
+    year: '2026',
+    featured: true,
+    description:
+      'Built in 10 days for the GAMORA 2026 Game Buildathon (SESA & IEEE Student Branch, University of Kelaniya), leading Team Orzio (SLIIT City University) into the Top 6 Finalists out of 50+ competing teams.',
+    highlights: [
+      'Led Team Orzio (SLIIT City University) to Top 6 Finalist out of 50+ university teams at GAMORA 2026',
+      'Full 3D survival-horror experience engineered from concept to playable showcase in 10 days with Unity & C#',
+      'Team Orzio: Tharindu Samaranayake (Lead), Mahima Paseda Kusumsiri, Sanchana Dimalsha Perera & Abhilash Thilakshana',
+    ],
+    image: './assets/projects/cursed-island.jpg',
+    tech: ['Unity 3D', 'C#', '3D Horror', 'Team Lead', 'Game Buildathon'],
+    liveUrl: 'https://lnkd.in/p/g6RiHasb',
+    liveLabel: 'Watch Gameplay',
+    embedUrl:
+      'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7539975532025696257?compact=1',
+  },
+  {
     id: 'escape-room',
     title: 'Escape Room: The Code Murders',
     subtitle: 'Unity 3D Atmospheric Horror Mystery',
@@ -447,6 +473,18 @@ export const GAMEPLAY_VIDEOS: GameplayVideo[] = [
     tags: ['Unity 6 URP', 'Survival Horror', 'WebGL & PC'],
   },
   {
+    id: 'cursed-island-gameplay',
+    title: 'Cursed Island — Full Gameplay (GAMORA 2026)',
+    status: 'TOP 6 FINALIST',
+    description:
+      'Full gameplay of Cursed Island built in 10 days for GAMORA 2026 Game Buildathon, leading Team Orzio (SLIIT City University) into the Top 6 out of 50+ teams.',
+    embedUrl:
+      'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7539975532025696257?compact=1',
+    thumbnail: './assets/projects/cursed-island.jpg',
+    externalUrl: 'https://lnkd.in/p/g6RiHasb',
+    tags: ['Unity 3D', 'GAMORA 2026', 'Team Orzio'],
+  },
+  {
     id: 'escape-room-walkthrough',
     title: 'Escape Room — Full Walkthrough',
     status: 'COMPLETED BUILD',
@@ -511,7 +549,9 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     rarity: 'FINALIST',
     xp: '+3000 XP',
     description:
-      'Ranked among the Top 6 Finalists out of 50+ competing university teams at the GAMORA 2026 Game Buildathon ("Imagine • Build • Unleash"), organized by the Software Engineering Students’ Association (SESA) and IEEE Student Branch of the University of Kelaniya — representing SLIIT City University with Team Orzio.',
+      'Led Team Orzio (SLIIT City University) to the Top 6 Finalists out of 50+ competing university teams at the GAMORA 2026 Game Buildathon ("Imagine • Build • Unleash") with our 10-day Unity 3D game "Cursed Island".',
+    link: 'https://lnkd.in/p/g6RiHasb',
+    linkLabel: 'Watch Cursed Island Gameplay',
   },
   {
     id: 'game-dev-comp',
@@ -619,6 +659,16 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Solo event highlight from the Inter-University Game Development Competition at SLIIT Kandy UNI.',
     image: './assets/gamefest/gamefest-solo.jpg',
+  },
+  {
+    id: 'g-cursed-island',
+    title: 'Cursed Island — GAMORA 2026 Finalist Game',
+    category: 'game-art',
+    categoryLabel: 'Game Key Art',
+    caption:
+      'Built in 10 days for GAMORA 2026 Game Buildathon — Team Orzio (SLIIT City University) Top 6 Finalist out of 50+ teams.',
+    image: './assets/projects/cursed-island.jpg',
+    externalUrl: 'https://lnkd.in/p/g6RiHasb',
   },
   {
     id: 'g-kalu-village',

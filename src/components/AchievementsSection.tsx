@@ -228,6 +228,20 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({ onOpen
                     • Team Orzio (SLIIT City University). Click any photo to inspect in full screen.
                   </p>
                 </div>
+                {gamoraAchievement.link && (
+                  <div className="pt-1">
+                    <a
+                      href={gamoraAchievement.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D4FF24] hover:bg-[#E4FF6E] text-[#030407] font-mono text-xs font-bold uppercase tracking-[0.14em] transition-all hover:scale-[1.03] acid-glow"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      {gamoraAchievement.linkLabel || 'Watch Gameplay'}
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                )}
               </div>
 
               {/* 4-Photo Interactive Grid */}

@@ -41,8 +41,12 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({ open, onClose }) =
 
         <div className="aspect-video bg-black">
           <iframe
-            key={active.youtubeId}
-            src={`https://www.youtube-nocookie.com/embed/${active.youtubeId}?autoplay=1`}
+            key={active.id}
+            src={
+              active.youtubeId
+                ? `https://www.youtube-nocookie.com/embed/${active.youtubeId}?autoplay=1`
+                : active.embedUrl
+            }
             title={active.title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
@@ -55,7 +59,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({ open, onClose }) =
             <h4 className="font-display font-bold text-lg text-white">{active.title}</h4>
             <p className="text-xs sm:text-sm text-[#9FB2D6] mt-0.5">{active.description}</p>
           </div>
-          <div className="flex gap-2 shrink-0">
+          <div className="flex flex-wrap gap-2 shrink-0">
             {GAMEPLAY_VIDEOS.map((vid) => (
               <button
                 key={vid.id}
@@ -69,9 +73,11 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({ open, onClose }) =
               >
                 {vid.id.includes('kaluwaragama')
                   ? 'Kaluwaragama'
-                  : vid.id.includes('escape')
-                    ? 'Escape Room'
-                    : 'Drakoz'}
+                  : vid.id.includes('cursed')
+                    ? 'Cursed Island'
+                    : vid.id.includes('escape')
+                      ? 'Escape Room'
+                      : 'Drakoz'}
               </button>
             ))}
           </div>
